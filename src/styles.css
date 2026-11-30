@@ -1,0 +1,220 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Youmart Administrativo — design system.
+ * Dark-first. The sector accent (Instalação = azul, Elétrica = verde) lives in
+ * --sector-* tokens, swapped by the `.sector-eletrica` class on the app shell.
+ * Never hardcode colors in components: use bg-primary, text-sector, etc.
+ */
+
+@theme inline {
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: var(--radius);
+  --radius-xl: 6px;
+  --radius-2xl: 7px;
+  --radius-3xl: 8px;
+  --radius-4xl: 10px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sector: var(--sector);
+  --color-sector-soft: var(--sector-soft);
+  --color-sector-foreground: var(--sector-foreground);
+  --color-prio-baixa: var(--prio-baixa);
+  --color-prio-media: var(--prio-media);
+  --color-prio-alta: var(--prio-alta);
+  --color-prio-urgente: var(--prio-urgente);
+  --color-card-baixa: var(--card-baixa);
+  --color-card-media: var(--card-media);
+  --color-card-alta: var(--card-alta);
+  --color-card-urgente: var(--card-urgente);
+  --color-card-baixa-hover: var(--card-baixa-hover);
+  --color-card-media-hover: var(--card-media-hover);
+  --color-card-alta-hover: var(--card-alta-hover);
+  --color-card-urgente-hover: var(--card-urgente-hover);
+  --color-chip-1: var(--chip-1);
+  --color-chip-2: var(--chip-2);
+  --color-chip-3: var(--chip-3);
+  --color-chip-4: var(--chip-4);
+  --color-chip-5: var(--chip-5);
+  --color-chip-6: var(--chip-6);
+  --color-chip-7: var(--chip-7);
+  --color-chip-8: var(--chip-8);
+  --color-bubble-own: var(--bubble-own);
+  --color-bubble-other: var(--bubble-other);
+  --shadow-float: 0 12px 32px -8px var(--sector-shadow);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.4);
+}
+
+:root {
+  --radius: 4px;
+
+  /* Fundo grafite neutro (igual nos dois setores) */
+  --background: oklch(0.185 0.004 260);
+  --foreground: oklch(0.97 0.002 260);
+  --card: oklch(0.235 0.008 260);
+  --card-foreground: oklch(0.97 0.002 260);
+  --elevated: oklch(0.275 0.004 260);
+  --popover: oklch(0.225 0.004 260);
+  --popover-foreground: oklch(0.97 0.002 260);
+  --secondary: oklch(0.31 0.004 260);
+  --secondary-foreground: oklch(0.97 0.002 260);
+  --muted: oklch(0.31 0.004 260);
+  --muted-foreground: oklch(0.73 0.004 260);
+  --accent: oklch(0.34 0.004 260);
+  --accent-foreground: oklch(0.97 0.002 260);
+  --destructive: oklch(0.58 0.22 22);
+  --destructive-foreground: oklch(0.99 0.005 258);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 14%);
+
+  /* Sector: Instalação (roxo da marca) */
+  --sector: oklch(0.52 0.25 318);
+  --sector-soft: oklch(0.58 0.24 318 / 22%);
+  --sector-foreground: oklch(0.99 0 0);
+  --sector-shadow: oklch(0.52 0.25 318 / 45%);
+
+
+  --primary: var(--sector);
+  --primary-foreground: var(--sector-foreground);
+  --ring: var(--sector);
+
+  /* Prioridade: cinza → amarelo → laranja → vermelho */
+  --prio-baixa: oklch(0.75 0.006 260);
+  --prio-media: oklch(0.75 0.15 250);
+  --prio-alta: oklch(0.78 0.16 62);
+  --prio-urgente: oklch(0.66 0.22 22);
+
+  /* Fundo dos cards tingido pela prioridade */
+  --card-baixa: oklch(0.235 0.004 260);
+  --card-media: oklch(0.245 0.045 250);
+  --card-alta: oklch(0.26 0.05 62);
+  --card-urgente: oklch(0.25 0.055 22);
+  --card-baixa-hover: oklch(0.285 0.005 260);
+  --card-media-hover: oklch(0.295 0.06 250);
+  --card-alta-hover: oklch(0.31 0.065 62);
+  --card-urgente-hover: oklch(0.3 0.07 22);
+
+  /* Chips de tipo (Facial, Câmeras, Internet, ...) */
+  --chip-1: oklch(0.87 0.19 200);
+  --chip-2: oklch(0.84 0.24 305);
+  --chip-3: oklch(0.89 0.23 160);
+  --chip-4: oklch(0.85 0.22 340);
+  --chip-5: oklch(0.92 0.2 108);
+  --chip-6: oklch(0.83 0.2 268);
+  --chip-7: oklch(0.89 0.19 70);
+  --chip-8: oklch(0.86 0.17 232);
+
+
+  --bubble-own: var(--sector-soft);
+  --bubble-other: oklch(0.26 0.004 260);
+}
+
+/* Sector: Elétrica (verde-água da marca) — apenas o acento muda */
+.sector-eletrica {
+  --sector: oklch(0.55 0.14 172);
+  --sector-soft: oklch(0.62 0.15 172 / 22%);
+  --sector-foreground: oklch(0.99 0 0);
+  --sector-shadow: oklch(0.55 0.14 172 / 45%);
+}
+
+/* Tema claro para o painel administrativo web */
+.light {
+  --background: oklch(0.96 0.01 260);
+  --foreground: oklch(0.22 0.02 260);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 260);
+  --elevated: oklch(0.99 0.005 260);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 260);
+  --secondary: oklch(0.93 0.01 260);
+  --secondary-foreground: oklch(0.22 0.02 260);
+  --muted: oklch(0.92 0.01 260);
+  --muted-foreground: oklch(0.55 0.02 260);
+  --accent: oklch(0.9 0.01 260);
+  --accent-foreground: oklch(0.22 0.02 260);
+  --destructive: oklch(0.58 0.22 22);
+  --destructive-foreground: oklch(0.99 0.005 258);
+  --border: oklch(0.22 0.02 260 / 10%);
+  --input: oklch(0.22 0.02 260 / 12%);
+
+  --bubble-own: oklch(0.9 0.05 318);
+  --bubble-other: oklch(0.93 0.005 260);
+
+  --card-baixa: oklch(1 0 0);
+  --card-media: oklch(0.98 0.03 250);
+  --card-alta: oklch(0.99 0.04 62);
+  --card-urgente: oklch(0.98 0.04 22);
+  --card-baixa-hover: oklch(0.95 0.005 260);
+  --card-media-hover: oklch(0.95 0.04 250);
+  --card-alta-hover: oklch(0.96 0.05 62);
+  --card-urgente-hover: oklch(0.95 0.05 22);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    /* Evita a "inflação" de fonte que o Chrome/Safari mobile aplica sozinho,
+       principal causa de proporção estranha em telas pequenas. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /*
+   * iOS Safari/Chrome dão auto-zoom ao focar campos com fonte < 16px.
+   * Como o pinch-zoom volta a ser permitido, isso não fica mais "preso",
+   * mas mantemos 16px em telas de toque para evitar o salto visual.
+   */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* O wrapper de setor pinta o fundo para o matiz acompanhar a troca de setor. */
+.sector-eletrica {
+  min-height: 100vh;
+  background-color: var(--color-background);
+}

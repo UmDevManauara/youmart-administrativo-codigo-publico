@@ -1,0 +1,1 @@
+GRANT SELECT (telefone, cargo) ON public.usuarios TO authenticated;
